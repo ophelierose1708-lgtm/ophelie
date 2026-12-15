@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&display=swap');
 
 :root {
   color-scheme: light;
@@ -10,7 +10,7 @@
   --orange: #b95735;
   --orange-dark: #9f4528;
   --gold: #c39b61;
-  --serif: 'Playfair Display', Georgia, serif;
+  --serif: 'Fraunces', Georgia, serif;
   --sans: 'DM Sans', Arial, sans-serif;
 }
 
