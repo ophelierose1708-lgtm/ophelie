@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ophelierose1708-lgtm.github.io/ophelie/sitemap.xml
