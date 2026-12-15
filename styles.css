@@ -59,6 +59,8 @@ h1 i, h2 i { color: var(--orange); font-weight: 500; }
 .button:hover { transform: translateY(-2px); }
 .button-primary { background: var(--orange); color: #fff; }
 .button-primary:hover { background: var(--orange-dark); }
+.button-outline { border: 1px solid #d9c8b7; background: transparent; color: var(--ink); }
+.button-outline:hover { border-color: var(--orange); color: var(--orange-dark); }
 .button > span { font-size: 17px; font-weight: 400; }
 .text-link { display: inline-flex; align-items: center; gap: 12px; border: 0; background: none; cursor: pointer; font-size: 10px; font-weight: 600; }
 .text-link span { color: var(--orange); font-size: 17px; transition: transform .2s; }
@@ -130,6 +132,12 @@ h1 i, h2 i { color: var(--orange); font-weight: 500; }
 .shape-glyph { width: 14px; height: 25px; display: block; background: #815140; border-radius: 6px 6px 4px 4px; clip-path: polygon(20% 0,80% 0,76% 18%,92% 38%,96% 83%,88% 100%,12% 100%,4% 83%,8% 38%,24% 18%); }
 .shape-glyph-2 { width: 16px; height: 25px; clip-path: polygon(35% 0,67% 0,65% 24%,94% 43%,85% 58%,96% 81%,78% 100%,16% 98%,4% 80%,13% 59%,5% 42%,37% 22%); }
 .shape-glyph-3 { width: 12px; height: 26px; clip-path: polygon(30% 0,70% 0,70% 34%,95% 56%,92% 88%,83% 100%,17% 100%,8% 88%,5% 56%,30% 34%); }
+.shape-glyph-4 { width: 17px; height: 25px; clip-path: polygon(30% 0,70% 0,67% 16%,90% 30%,100% 58%,80% 90%,70% 100%,30% 100%,20% 90%,0 58%,10% 30%,33% 16%); }
+.shape-glyph-5 { width: 17px; height: 25px; clip-path: polygon(34% 0,66% 0,63% 25%,100% 44%,86% 60%,94% 80%,76% 100%,18% 100%,5% 80%,17% 60%,0 44%,37% 25%); }
+.shape-glyph-6 { width: 20px; height: 20px; margin: 3px 0 2px; border-radius: 50%; clip-path: none; }
+.shape-glyph-7 { width: 17px; height: 25px; clip-path: polygon(30% 0,70% 0,68% 17%,89% 31%,91% 55%,80% 83%,70% 100%,30% 100%,20% 83%,9% 55%,11% 31%,32% 17%); }
+.shape-glyph-8 { width: 17px; height: 25px; clip-path: polygon(36% 0,64% 0,67% 27%,92% 42%,100% 69%,80% 100%,20% 100%,0 69%,8% 42%,33% 27%); }
+.shape-glyph-9 { width: 21px; height: 18px; margin: 4px 0 3px; border-radius: 50%; clip-path: none; }
 .range-input { width: 100%; height: 3px; display: block; appearance: none; background: linear-gradient(90deg, var(--orange) 44%, #e8dfd4 44%); accent-color: var(--orange); cursor: pointer; }
 .range-input::-webkit-slider-thumb { width: 14px; height: 14px; appearance: none; border: 3px solid var(--paper); border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
 .range-input::-moz-range-thumb { width: 9px; height: 9px; border: 3px solid var(--paper); border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
@@ -158,10 +166,13 @@ h1 i, h2 i { color: var(--orange); font-weight: 500; }
 .preview-stage:after { content: ''; width: 61%; height: 1px; position: absolute; bottom: 27px; background: linear-gradient(90deg, transparent, #dccdb9, transparent); }
 .custom-canvas { width: 100%; height: 100%; min-height: 330px; position: absolute; inset: 0; cursor: grab; touch-action: none; }
 .custom-canvas:active { cursor: grabbing; }
+.custom-canvas:focus-visible { outline: 1px solid var(--gold); outline-offset: -3px; }
+.zoom-controls { position: absolute; z-index: 3; top: 12px; right: 4px; display: flex; gap: 5px; }
+.zoom-controls button { width: 30px; height: 30px; border: 1px solid #dfd1c0; border-radius: 50%; background: rgba(251,248,242,.85); color: #60432e; cursor: pointer; font-size: 17px; line-height: 1; }
+.zoom-controls button:hover { border-color: var(--orange); color: var(--orange); }
 .stage-label { position: absolute; top: 13px; left: 2px; color: #aa9a89; font-size: 7px; letter-spacing: .13em; }
 .stage-label b { color: var(--gold); font-weight: 500; }
 .drag-hint { position: absolute; bottom: 10px; z-index: 2; color: #a89885; font-size: 7px; letter-spacing: .12em; pointer-events: none; transition: opacity .4s; }
-.preview-message { position: absolute; z-index: 2; top: 49%; left: 50%; color: rgba(248,233,206,.92); font: italic 11px var(--serif); transform: translate(-50%,-50%) rotate(-7deg); pointer-events: none; text-align: center; }
 .preview-footer { padding: 15px 0 13px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #eee6dc; color: #786b60; font-size: 10px; }
 .preview-footer > div { display: flex; align-items: center; gap: 10px; }
 .preview-footer strong { color: var(--ink); font: 24px var(--serif); }
