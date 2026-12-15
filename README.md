@@ -4,6 +4,9 @@ Boutique responsive de vases en chocolat personnalisables, inspirée de Cabosse,
 avec modèle 3D sculpté, configurateur interactif, catalogue, recherche et panier
 sauvegardé dans le navigateur.
 
+Les titres utilisent Fraunces et le texte courant DM Sans, comme sur le site de
+référence.
+
 ## Lancer le site en local
 
 Depuis la racine du projet, démarrez un serveur HTTP statique :
