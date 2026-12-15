@@ -38,6 +38,7 @@
   const pendingThreeViews = new WeakSet();
   const visibleThreeCanvases = new WeakSet();
   let threeModulePromise;
+  let vaseGeometryPromise;
   const range = document.querySelector('#height-range');
   const heightValue = document.querySelector('#height-value');
   const priceValue = document.querySelector('#custom-price');
@@ -176,49 +177,21 @@
     return texture;
   }
 
-  function makeVaseGeometry(THREE, shapeName) {
-    const shape = shapes[shapeName] || shapes.signature;
-    const sampleCount = 64;
-    const radiusAt = t => {
-      let index = 0;
-      while (index < shape.length - 2 && t > shape[index + 1][0]) index++;
-      const start = shape[index];
-      const end = shape[index + 1];
-      const amount = (t - start[0]) / (end[0] - start[0]);
-      return start[1] + (end[1] - start[1]) * amount;
-    };
-    const profile = [new THREE.Vector2(0, 0), new THREE.Vector2(radiusAt(0) * 0.88, 0)];
-    for (let row = 1; row <= sampleCount; row++) {
-      const t = row / sampleCount;
-      profile.push(new THREE.Vector2(radiusAt(t), t * 2.2));
+  function loadVaseGeometry() {
+    if (!vaseGeometryPromise) {
+      vaseGeometryPromise = import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js')
+        .then(({ GLTFLoader }) => new GLTFLoader().loadAsync(new URL('assets/vase-cabosse.glb', document.baseURI).href))
+        .then(model => {
+          const mesh = model.scene.getObjectByProperty('isMesh', true);
+          if (!mesh?.geometry?.getAttribute('position')) throw new Error('Le fichier du vase ne contient aucun maillage exploitable.');
+          return mesh.geometry;
+        })
+        .catch(error => {
+          vaseGeometryPromise = undefined;
+          throw error;
+        });
     }
-    profile.push(new THREE.Vector2(radiusAt(1) - 0.065, 2.2));
-    for (let row = sampleCount - 1; row >= 2; row--) {
-      const t = row / sampleCount;
-      profile.push(new THREE.Vector2(Math.max(0.06, radiusAt(t) - 0.065), t * 2.2));
-    }
-    profile.push(new THREE.Vector2(radiusAt(0) * 0.7, 0.08), new THREE.Vector2(0, 0.08));
-    const geometry = new THREE.LatheGeometry(profile, 96);
-    if (shapeName === 'sculptural' || shapeName === 'cannelle' || shapeName === 'ondine') {
-      const positions = geometry.attributes.position;
-      for (let index = 0; index < positions.count; index++) {
-        const x = positions.getX(index);
-        const y = positions.getY(index);
-        const z = positions.getZ(index);
-        const angle = Math.atan2(z, x);
-        const height = Math.sin(Math.PI * Math.min(1, y / 2.2));
-        const wave = shapeName === 'cannelle'
-          ? 0.035 * Math.cos(angle * 9)
-          : shapeName === 'ondine'
-            ? 0.055 * Math.sin(angle * 2 + 0.4)
-            : 0.075 * Math.sin(angle * 2 + 0.4);
-        const radius = Math.max(0.72, 1 + wave * height);
-        positions.setXYZ(index, x * radius, y, z * radius);
-      }
-      positions.needsUpdate = true;
-      geometry.computeVertexNormals();
-    }
-    return geometry;
+    return vaseGeometryPromise;
   }
 
   function updateThreeView(canvas, THREE) {
@@ -230,11 +203,8 @@
     const shape = canvas.dataset.shape || 'signature';
     const configuration = [shape, canvas.dataset.chocolate, canvas.dataset.message, canvas.dataset.motif].join('|');
     if (view.configuration !== configuration) {
-      const geometry = makeVaseGeometry(THREE, shape);
       const texture = makeEngravingTexture(THREE, canvas.dataset.message || '', canvas.dataset.motif || 'none');
-      view.vase.geometry.dispose();
       view.vase.material.map?.dispose();
-      view.vase.geometry = geometry;
       view.vase.material.map = texture;
       view.vase.material.color.set(chocolate.color);
       view.vase.material.needsUpdate = true;
@@ -253,7 +223,7 @@
     if (!canvas || !canvas.isConnected || threeViews.has(canvas) || pendingThreeViews.has(canvas)) return;
     pendingThreeViews.add(canvas);
     threeModulePromise ||= import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
-    threeModulePromise.then(THREE => {
+    Promise.all([threeModulePromise, loadVaseGeometry()]).then(([THREE, geometry]) => {
       pendingThreeViews.delete(canvas);
       if (!canvas.isConnected || !visibleThreeCanvases.has(canvas)) return;
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
@@ -280,7 +250,7 @@
       ground.position.y = -0.025;
       scene.add(ground);
       const vase = new THREE.Mesh(
-        makeVaseGeometry(THREE, canvas.dataset.shape || 'signature'),
+        geometry,
         new THREE.MeshPhysicalMaterial({
           color: 0x563020,
           roughness: 0.3,

@@ -1,7 +1,8 @@
-# Maison Moulée
+# Cabosse
 
-Boutique responsive de vases en chocolat personnalisables, avec configurateur
-3D interactif, catalogue, recherche et panier sauvegardé dans le navigateur.
+Boutique responsive de vases en chocolat personnalisables, inspirée de Cabosse,
+avec modèle 3D sculpté, configurateur interactif, catalogue, recherche et panier
+sauvegardé dans le navigateur.
 
 ## Lancer le site en local
 
@@ -12,7 +13,8 @@ python3 -m http.server 8000
 ```
 
 Ouvrez ensuite <http://localhost:8000>. Le configurateur charge Three.js depuis
-jsDelivr : une connexion internet est nécessaire pour afficher les modèles 3D.
+jsDelivr et le modèle 3D fourni, converti en `assets/vase-cabosse.glb`. Une
+connexion internet est nécessaire pour afficher les modèles.
 
 ## Publication
 
